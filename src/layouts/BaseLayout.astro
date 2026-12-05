@@ -2,7 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Navigation from "../components/global/Navigation.astro";
 import Footer from "../components/global/Footer.astro";
-import { ViewTransitions } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
   /** Page name, e.g. "Blog". " | AiMara Lab" is appended unless it already names the lab. */
@@ -70,7 +70,7 @@ const imageURL = new URL(image, new URL(Astro.url.pathname, Astro.site));
     <meta name="twitter:image" content={imageURL} />
 
     <BaseHead />
-    <ViewTransitions />
+    <ClientRouter />
   </head>
 
   <body class="flex flex-col min-h-svh bg-white dark:bg-black">
