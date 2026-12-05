@@ -1,0 +1,45 @@
+---
+// Photo mosaic of the lab's people and activities (photos in public/fotos/).
+import SectionHeader from "../ui/SectionHeader.astro";
+
+const photos = [
+  {
+    src: "/fotos/photo240003.webp",
+    alt: "AiMara Lab members at SIMBig 2024",
+    class: "col-span-2 row-span-2",
+  },
+  { src: "/fotos/photo230002.webp", alt: "Members presenting a research poster" },
+  { src: "/fotos/photo230003.webp", alt: "AiMara Lab interviewed on TV Perú news" },
+  { src: "/fotos/photoE0002.webp", alt: "AiMara Lab researchers with guests" },
+  { src: "/fotos/photo250009.webp", alt: "AiMara Lab member at UNICAMP, Brazil" },
+];
+---
+
+<section class="bg-gray-50 dark:bg-space-950 border-y border-gray-200 dark:border-white/10">
+  <div class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <SectionHeader
+      eyebrow="Community"
+      title="From Ilo to the world"
+      description="Students and researchers presenting at conferences, teaching workshops and building partnerships across Latin America."
+      link={{ href: "/galeria", label: "See the gallery" }}
+    />
+
+    <div
+      class="grid grid-cols-2 md:grid-cols-4 auto-rows-[9rem] sm:auto-rows-[12rem] lg:auto-rows-[14rem] gap-3 sm:gap-4"
+    >
+      {
+        photos.map((photo) => (
+          <figure class:list={["overflow-hidden rounded-2xl bg-gray-200 dark:bg-space-800", photo.class]}>
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+            />
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

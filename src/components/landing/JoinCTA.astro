@@ -1,0 +1,36 @@
+---
+// Closing call to action on the home page.
+import Button from "../ui/Button.astro";
+---
+
+<section class="px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+  <div
+    class="relative max-w-7xl mx-auto overflow-hidden rounded-3xl bg-space-950 dark:bg-space-900 border border-transparent dark:border-white/10 px-6 py-14 sm:px-12 md:px-16 md:py-20"
+  >
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div
+        class="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-aimara-teal/25 blur-[100px]"
+      >
+      </div>
+      <div
+        class="absolute -bottom-40 left-1/4 h-96 w-96 rounded-full bg-purple-500/20 blur-[110px]"
+      >
+      </div>
+    </div>
+
+    <div class="relative max-w-3xl">
+      <h2 class="text-3xl md:text-5xl font-display font-bold text-white leading-tight">
+        Let's build AI for Latin America, together.
+      </h2>
+      <p class="mt-6 text-lg text-gray-300 leading-relaxed">
+        We work with universities, public institutions, companies and funders
+        who want AI that serves our region. Get in touch to collaborate on
+        research, support a project or join the lab.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <Button href="/contact" variant="primary">Contact us</Button>
+        <Button href="/miembros" variant="inverse">Meet the team</Button>
+      </div>
+    </div>
+  </div>
+</section>

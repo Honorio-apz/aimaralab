@@ -1,0 +1,88 @@
+---
+// Card for one project from src/data/projects.js, used on the home page and on /proyectos.
+import { Languages, MessagesSquare, Scale, Database } from "lucide-react";
+
+interface Props {
+  project: {
+    short_title: string;
+    short_description: string;
+    image: string;
+    link_ver_detalle?: string;
+    project_links?: { text: string; url: string }[];
+  };
+  /** Heading level of the project title: 3 under a section heading, 2 directly under the page title. */
+  headingLevel?: 2 | 3;
+  eager?: boolean;
+}
+
+const { project, headingLevel = 3, eager = false } = Astro.props;
+
+const icons = {
+  "AiMara Translator": Languages,
+  "AiMara Chatbots": MessagesSquare,
+  "AiMara Legal": Scale,
+  "AiMara Corpus": Database,
+};
+const Icon = icons[project.short_title] ?? Database;
+const Heading = `h${headingLevel}`;
+const links = project.project_links ?? [];
+---
+
+<article
+  class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-space-900 hover:border-aimara-teal/60 transition-colors duration-300"
+>
+  <div class="aspect-[16/7] overflow-hidden bg-gray-100 dark:bg-space-800">
+    <!-- The images are light abstract art; in dark mode they are inverted (hue kept) to match. -->
+    <img
+      src={project.image}
+      alt=""
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      class="h-full w-full object-cover object-top dark:invert dark:hue-rotate-180 transition-transform duration-500 group-hover:scale-105"
+    />
+  </div>
+  <div class="flex flex-1 flex-col p-6 sm:p-8">
+    <div
+      class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-aimara-teal/10 text-accent-700 dark:text-aimara-teal"
+    >
+      <Icon size={22} strokeWidth={1.75} />
+    </div>
+    <Heading class="text-2xl font-display font-bold mb-3">
+      {project.short_title}
+    </Heading>
+    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+      {project.short_description}
+    </p>
+    <div class="mt-auto flex flex-col items-start gap-3 text-sm font-semibold">
+      {
+        project.link_ver_detalle && (
+          <a
+            href={project.link_ver_detalle}
+            class="inline-flex items-center gap-2 text-gray-900 dark:text-white hover:text-accent-700 dark:hover:text-aimara-teal transition-colors"
+          >
+            Read more <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+      {
+        links.map((link) => (
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-accent-700 dark:text-aimara-teal hover:underline underline-offset-4"
+          >
+            {link.text} <span aria-hidden="true">↗</span>
+          </a>
+        ))
+      }
+      {
+        !project.link_ver_detalle && links.length === 0 && (
+          <span class="inline-flex items-center rounded-full border border-gray-200 dark:border-white/10 px-3 py-1 text-xs font-medium text-gray-600 dark:text-gray-400">
+            In development
+          </span>
+        )
+      }
+    </div>
+  </div>
+</article>

@@ -1,4 +1,5 @@
 ---
+import PageHeader from "../components/ui/PageHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { BLOGS } from "../data/blogs.js";
 ---
@@ -7,20 +8,15 @@ import { BLOGS } from "../data/blogs.js";
   title="Blog"
   description="News and updates from AiMara Lab: research alliances with CENIA on Latam-GPT and with Artificio, conferences and the story of the lab."
 >
+  <PageHeader
+    eyebrow="News"
+    title="AiMara Lab Blog"
+    description="Insights, reflections and updates from our community."
+  />
   <section
-    class="w-full min-h-screen bg-white dark:bg-black py-16 transition-colors duration-300"
+    class="w-full bg-white dark:bg-black py-16 md:py-24 transition-colors duration-300"
   >
-    <div class="mx-auto max-w-7xl px-4">
-      <div class="text-center mb-16">
-        <h1
-          class="text-4xl md:text-5xl font-display font-bold text-gray-900 dark:text-white mb-4"
-        >
-          AiMara Lab Blog
-        </h1>
-        <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-          Insights, Reflections & Updates from our community
-        </p>
-      </div>
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
         {

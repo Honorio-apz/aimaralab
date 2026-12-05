@@ -1,0 +1,56 @@
+---
+// Band of partner logos under the home hero. Logos keep their shapes but are shown
+// in grey (light mode) or white (dark mode) so they read as one set; hover restores them.
+const partners = [
+  { name: "CENIA", logo: "/logo/logo_cenia.webp", url: "https://cenia.cl/" },
+  {
+    name: "Latam-GPT",
+    logo: "/logo/latam_gpt.webp",
+    url: "https://www.latamgpt.org/en",
+  },
+  {
+    name: "Artificio",
+    logo: "https://cdn.prod.website-files.com/64b9750384f5ae077a2c33fc/64f981ae0068f4ab01cde215_logo.png",
+    url: "https://artificio.org/",
+  },
+];
+---
+
+<section
+  class="border-y border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-space-950"
+  aria-label="Partners"
+>
+  <div
+    class="max-w-7xl mx-auto px-6 lg:px-8 py-10 flex flex-col md:flex-row md:items-center gap-8 md:gap-16"
+  >
+    <p
+      class="shrink-0 text-sm font-medium text-gray-600 dark:text-gray-400 text-center md:text-left md:max-w-[11rem]"
+    >
+      In collaboration with leading AI initiatives in the region
+    </p>
+    <ul
+      class="flex flex-wrap items-center justify-center md:justify-start gap-x-14 gap-y-8"
+    >
+      {
+        partners.map((p) => (
+          <li>
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <img
+                src={p.logo}
+                alt={p.name}
+                loading="lazy"
+                decoding="async"
+                class="h-11 w-auto max-w-[11rem] object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 dark:invert dark:opacity-80 dark:hover:grayscale dark:hover:opacity-100 transition"
+              />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

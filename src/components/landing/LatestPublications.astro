@@ -1,0 +1,44 @@
+---
+// The three most recent papers from src/data/publications.js (kept newest first).
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+import { PUBLICATIONS } from "../../data/publications.js";
+import { shortAuthors } from "../../utils/authors.js";
+
+const papers = PUBLICATIONS.slice(0, 3);
+---
+
+<Section>
+  <SectionHeader
+    eyebrow="Publications"
+    title="Latest research"
+    description="Peer-reviewed papers published by Springer and IEEE."
+    link={{ href: "/publications", label: "All publications" }}
+  />
+
+  <ol class="grid lg:grid-cols-3 gap-x-8 gap-y-10">
+    {
+      papers.map((paper) => (
+        <li class="border-t-2 border-gray-900 dark:border-white pt-6 flex flex-col">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
+            {paper.year} · {paper.booktitle}
+          </p>
+          <h3 class="text-xl font-display font-bold leading-snug mb-4">
+            <a
+              href={`https://doi.org/${paper.doi}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-accent-700 dark:hover:text-aimara-teal transition-colors"
+            >
+              {paper.title}
+              <span aria-hidden="true" class="text-gray-400"> ↗</span>
+            </a>
+          </h3>
+          <p class="mt-auto text-sm text-gray-600 dark:text-gray-400">
+            {shortAuthors(paper.authors)}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

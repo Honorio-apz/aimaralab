@@ -1,4 +1,5 @@
 ---
+import PageHeader from "../components/ui/PageHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Proy_completos from "../components/landing/Galeria.astro";
 ---
@@ -7,5 +8,10 @@ import Proy_completos from "../components/landing/Galeria.astro";
     title="Gallery"
     description="Photos from AiMara Lab events, conferences, workshops and community activities in Peru and Latin America."
 >
+    <PageHeader
+        eyebrow="Gallery"
+        title="Activity gallery"
+        description="Explore our captured moments: scholarships, presentations and events that define our community."
+    />
     <Proy_completos />
 </BaseLayout>

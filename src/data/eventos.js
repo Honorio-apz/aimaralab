@@ -1,7 +1,7 @@
 export const EVENTOS = [
   {
     title: "SIMBig 2025 ",
-    date: "Octuber 29 - 31, 2025",
+    date: "October 29 - 31, 2025",
     time: "Full day",
     location: "UPC, Lima",
     image: "/evento-nlp.png",

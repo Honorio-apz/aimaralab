@@ -1,7 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ModernHero from "../components/landing/ModernHero.astro";
-import FeatureGrid from "../components/landing/FeatureGrid.astro";
+import Partners from "../components/landing/Partners.astro";
+import MissionStats from "../components/landing/MissionStats.astro";
+import FeaturedProjects from "../components/landing/FeaturedProjects.astro";
+import LatestPublications from "../components/landing/LatestPublications.astro";
+import Community from "../components/landing/Community.astro";
+import LatestNews from "../components/landing/LatestNews.astro";
+import JoinCTA from "../components/landing/JoinCTA.astro";
 ---
 
 <BaseLayout
@@ -10,5 +16,11 @@ import FeatureGrid from "../components/landing/FeatureGrid.astro";
   headerOverlay={true}
 >
   <ModernHero />
-  <FeatureGrid />
+  <Partners />
+  <MissionStats />
+  <FeaturedProjects />
+  <LatestPublications />
+  <Community />
+  <LatestNews />
+  <JoinCTA />
 </BaseLayout>

@@ -1,0 +1,20 @@
+---
+// The lab's projects (src/data/projects.js) on the home page.
+import Section from "../ui/Section.astro";
+import SectionHeader from "../ui/SectionHeader.astro";
+import ProjectCard from "../ui/ProjectCard.astro";
+import { PROJECTS } from "../../data/projects.js";
+---
+
+<Section>
+  <SectionHeader
+    eyebrow="Research"
+    title="What we are building"
+    description="From language technologies for native communities to AI for public institutions, each project starts in research and ends in a tool people can use."
+    link={{ href: "/proyectos", label: "All projects" }}
+  />
+
+  <div class="grid md:grid-cols-2 gap-6">
+    {PROJECTS.map((project) => <ProjectCard project={project} />)}
+  </div>
+</Section>

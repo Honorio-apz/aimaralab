@@ -1,0 +1,52 @@
+---
+// Title block at the top of inner pages (About, Team, Projects…): eyebrow label, page title
+// and intro, over the same grid and glow as the home hero.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+}
+
+const { eyebrow, title, description } = Astro.props;
+---
+
+<header
+  class="relative overflow-hidden border-b border-gray-200 dark:border-white/10 bg-white dark:bg-black"
+>
+  <div class="grid-bg absolute inset-0 opacity-40 pointer-events-none"></div>
+  <div
+    class="absolute -top-48 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-aimara-teal/10 dark:bg-aimara-teal/15 blur-[120px] pointer-events-none"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white dark:from-black to-transparent pointer-events-none"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="relative max-w-7xl mx-auto px-6 lg:px-8 pt-14 pb-14 md:pt-24 md:pb-20"
+  >
+    {
+      eyebrow && (
+        <p class="text-sm font-semibold uppercase tracking-widest text-accent-700 dark:text-aimara-teal mb-4">
+          {eyebrow}
+        </p>
+      )
+    }
+    <h1
+      class="max-w-4xl text-4xl md:text-6xl font-display font-bold tracking-tight text-balance"
+    >
+      {title}
+    </h1>
+    {
+      description && (
+        <p class="mt-6 max-w-2xl text-lg md:text-xl text-gray-600 dark:text-gray-400">
+          {description}
+        </p>
+      )
+    }
+    <slot />
+  </div>
+</header>

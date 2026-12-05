@@ -1,4 +1,5 @@
 ---
+import PageHeader from "../components/ui/PageHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Evento from "../components/landing/resumenevento.astro";
 import { EVENTOS } from "../data/eventos.js";
@@ -8,6 +9,11 @@ import { EVENTOS } from "../data/eventos.js";
   title="Events"
   description="Symposiums, seminars and workshops organized or attended by AiMara Lab to grow the artificial intelligence community in southern Peru."
 >
+  <PageHeader
+    eyebrow="Events"
+    title="Events & community"
+    description="Symposiums, workshops and collaborative activities that grow the AI community in southern Peru."
+  />
   <!--
 <section class="bg-gray-50 w-full py-16 px-4">
 <div class="max-w-3xl mx-auto flex flex-col items-center text-center">
@@ -25,19 +31,9 @@ import { EVENTOS } from "../data/eventos.js";
 -->
 
   <section
-    class="w-full min-h-screen bg-white dark:bg-black pt-8 pb-24 my-9 transition-colors duration-300"
+    class="w-full bg-white dark:bg-black py-16 md:py-24 transition-colors duration-300"
   >
-    <div class="mx-auto max-w-7xl px-4">
-      <div class="text-center mb-16">
-        <h1
-          class="text-4xl md:text-5xl font-display font-bold text-gray-900 dark:text-white mb-4"
-        >
-          Events & Community
-        </h1>
-        <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-          Symposiums, Workshops & Collaborative Activities
-        </p>
-      </div>
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
 
       <div class="grid gap-10 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-2">
         {EVENTOS.map((evento) => <Evento event={evento} />)}
