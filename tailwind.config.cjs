@@ -57,7 +57,6 @@ module.exports = withMT({
       },
       fontFamily: {
         sans: ["Inter", ...defaultTheme.fontFamily.sans],
-        roboto: ["Roboto", ...defaultTheme.fontFamily.sans],
         display: ["Cabinet Grotesk", ...defaultTheme.fontFamily.sans],
       },
       animation: {

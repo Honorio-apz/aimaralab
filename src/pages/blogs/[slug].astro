@@ -1,0 +1,92 @@
+---
+// One page for every blog post in src/data/blogs.js.
+// The URL comes from each post's `enlace_blog.url` (e.g. "/blogs/simbig24" -> slug "simbig24").
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { BLOGS } from "../../data/blogs.js";
+import { excerpt } from "../../utils/seo.js";
+
+export function getStaticPaths() {
+  return BLOGS.map((blog) => ({
+    params: { slug: blog.enlace_blog.url.replace(/^\/blogs\//, "") },
+    props: { blog },
+  }));
+}
+
+const { blog } = Astro.props;
+
+// Posts are written either as HTML (<br>, <strong>, <ul>…) or as plain text with line breaks.
+const isHtml = /<[a-z][^>]*>/i.test(blog.texto_blog);
+
+// Shared typography for the post body; <strong> works as a subheading in these posts.
+const bodyClass = [
+  "text-lg leading-relaxed text-gray-600 dark:text-gray-300",
+  "[&_strong]:font-semibold [&_strong]:text-xl [&_strong]:text-gray-900 dark:[&_strong]:text-white",
+  "[&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-4 [&_li]:my-1",
+  "[&_a]:text-celeste_aimara [&_a]:underline [&_a]:underline-offset-2",
+].join(" ");
+---
+
+<BaseLayout
+  title={blog.title}
+  description={excerpt(blog.texto_blog)}
+  type="article"
+>
+  <article class="bg-white dark:bg-black transition-colors duration-300">
+    <header class="max-w-4xl mx-auto px-6 pt-12 pb-10 md:pt-16 md:pb-14">
+      <a
+        href="/blogs"
+        class="inline-flex items-center gap-2 mb-8 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-celeste_aimara dark:hover:text-celeste_aimara transition-colors"
+      >
+        <span aria-hidden="true">←</span> Back to blog
+      </a>
+      <p
+        class="text-celeste_aimara font-medium tracking-wide uppercase text-sm mb-6"
+      >
+        {blog.date}
+      </p>
+      <h1
+        class="text-3xl md:text-5xl font-display font-bold text-gray-900 dark:text-white leading-tight mb-8"
+      >
+        {blog.title}
+      </h1>
+      <div class="w-20 h-1 bg-celeste_aimara"></div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-6 mb-14 md:mb-20">
+      <img
+        src={blog.image_titular}
+        alt={blog.title}
+        fetchpriority="high"
+        class="w-full max-h-[500px] object-cover rounded-xl shadow-2xl dark:shadow-none dark:opacity-90"
+      />
+    </div>
+
+    <div class="max-w-3xl mx-auto px-6 pb-16">
+      {
+        isHtml ? (
+          <div class={bodyClass} set:html={blog.texto_blog} />
+        ) : (
+          <div class:list={[bodyClass, "whitespace-pre-line"]}>
+            {blog.texto_blog}
+          </div>
+        )
+      }
+    </div>
+
+    {
+      blog.imagenes_cuerpo.length > 0 && (
+        <div class="max-w-4xl mx-auto px-6 pb-24 grid gap-6 md:grid-cols-2">
+          {blog.imagenes_cuerpo.map((img, i) => (
+            <img
+              src={img}
+              alt={`${blog.title} — photo ${i + 1}`}
+              loading="lazy"
+              decoding="async"
+              class="w-full rounded-xl border border-gray-200 dark:border-white/10 dark:opacity-90"
+            />
+          ))}
+        </div>
+      )
+    }
+  </article>
+</BaseLayout>
