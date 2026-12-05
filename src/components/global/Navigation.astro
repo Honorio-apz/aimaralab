@@ -171,22 +171,36 @@ import ThemeToggle from "../ui/ThemeToggle.astro";
 </style>
 
 <script>
-  const initMobileMenu = () => {
-    const btn = document.getElementById("mobile-menu-button");
-    const menu = document.getElementById("mobile-menu");
-
-    if (btn && menu) {
-      btn.onclick = () => {
-        menu.classList.toggle("hidden");
-        const isExpanded = menu.classList.contains("hidden") ? "false" : "true";
-        btn.setAttribute("aria-expanded", isExpanded);
-      };
-    }
+  // Keeps the spacer under the fixed header (pages other than Home) as tall as the header,
+  // including the open mobile menu, so content is never hidden behind it.
+  const syncHeaderSpacer = () => {
+    const header = document.getElementById("header");
+    const spacer = document.getElementById("header-spacer");
+    if (header && spacer) spacer.style.height = `${header.offsetHeight}px`;
   };
 
-  // Run on initial load
-  initMobileMenu();
+  const setMenuOpen = (open: boolean) => {
+    const btn = document.getElementById("mobile-menu-button");
+    const menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) return;
+    menu.classList.toggle("hidden", !open);
+    btn.setAttribute("aria-expanded", String(open));
+    syncHeaderSpacer();
+  };
 
-  // Run on View Transitions navigation
-  document.addEventListener("astro:after-swap", initMobileMenu);
+  const initNavigation = () => {
+    const btn = document.getElementById("mobile-menu-button");
+    const menu = document.getElementById("mobile-menu");
+    if (!btn || !menu) return;
+
+    btn.onclick = () => setMenuOpen(menu.classList.contains("hidden"));
+    menu.querySelectorAll("a").forEach((link) => {
+      link.onclick = () => setMenuOpen(false);
+    });
+    syncHeaderSpacer();
+  };
+
+  // Runs on first load and after every View Transitions navigation.
+  document.addEventListener("astro:page-load", initNavigation);
+  window.addEventListener("resize", syncHeaderSpacer);
 </script>

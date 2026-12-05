@@ -19,3 +19,11 @@ pnpm-debug.log*
 .DS_Store
 
 .vercel
+# Astro generated types and content cache (recreated by `astro dev` / `astro build`)
+.astro/
+
+# Editor settings
+.idea/
+
+# Local Claude Code preview config
+.claude/

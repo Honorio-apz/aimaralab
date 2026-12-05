@@ -3,12 +3,42 @@ import BaseHead from "../components/BaseHead.astro";
 import Navigation from "../components/global/Navigation.astro";
 import Footer from "../components/global/Footer.astro";
 import { ViewTransitions } from "astro:transitions";
+
 interface Props {
-  title: string;
+  /** Page name, e.g. "Blog". " | AiMara Lab" is appended unless it already names the lab. */
+  title?: string;
+  /** Meta description shown by search engines and social previews (aim for ~155 characters). */
+  description?: string;
+  /** Social preview image: a path (absolute or relative to the page) or a full URL. */
+  image?: string;
+  /** "article" for blog posts, "website" for everything else. */
+  type?: "website" | "article";
   headerOverlay?: boolean;
 }
 
-const { title, headerOverlay = false } = Astro.props;
+const SITE_NAME = "AiMara Lab";
+const DEFAULT_DESCRIPTION =
+  "AiMara Lab is an AI research group from Ilo, Peru, working on NLP, machine translation for native languages and ethical AI for Latin America.";
+
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  image = "/og-default.jpg",
+  type = "website",
+  headerOverlay = false,
+} = Astro.props;
+
+const pageTitle = title?.trim();
+const fullTitle = !pageTitle
+  ? SITE_NAME
+  : pageTitle.includes(SITE_NAME)
+    ? pageTitle
+    : `${pageTitle} | ${SITE_NAME}`;
+
+// Canonical URL without a trailing slash, matching how the site links to its pages.
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const canonicalURL = new URL(path, Astro.site);
+const imageURL = new URL(image, new URL(Astro.url.pathname, Astro.site));
 ---
 
 <html
@@ -18,11 +48,27 @@ const { title, headerOverlay = false } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="logo_AIMara.ico" />
-    <script src="/nav.js" defer></script>
-    <script src="/gallery.js" defer></script>
+    <link rel="icon" href="/logo_AIMara.ico" sizes="32x32" />
+    <link rel="icon" href="/logo_AIMara2.ico" sizes="256x256" />
 
-    <title>{title}</title>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Social sharing previews (Facebook, LinkedIn, WhatsApp, X) -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+
     <BaseHead />
     <ViewTransitions />
   </head>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PROJECTS } from "../../data/projects.js";
+import { excerpt } from "../../utils/seo.js";
 
 const project = {
     title: "Neural Machine Translation for Native Peruvian Languages",
@@ -8,7 +10,10 @@ const project = {
 };
 ---
 
-<BaseLayout title={project.title}>
+<BaseLayout
+    title={project.title}
+    description={excerpt(PROJECTS[0].short_description)}
+>
     <main
         class="min-h-screen bg-white dark:bg-black transition-colors duration-300"
     >
