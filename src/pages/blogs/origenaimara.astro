@@ -30,7 +30,7 @@ const blog = BLOGS.find((b) => b.enlace_blog.url === "/blogs/origenaimara");
           <div class="grid gap-4 md:grid-cols-2">
             {blog.imagenes_cuerpo.map((img) => (
               <img
-                src={img}
+                src={img} loading="lazy" decoding="async"
                 alt="Blog image"
                 class="rounded-lg shadow border"
               />

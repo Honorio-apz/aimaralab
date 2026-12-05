@@ -1,0 +1,136 @@
+---
+// Crossfading photo carousel for the home hero.
+// Plain HTML + CSS + a small script: no React or animation library on the client.
+const images = [
+  "/fotos/photo230000.webp",
+  "/fotos/photoE0001.webp",
+  "/fotos/photoE00022.webp",
+  "/fotos/photo240004.webp",
+  "/fotos/photo250008.webp",
+  "/fotos/photo250007.webp",
+];
+
+// The carousel is only shown from the `lg` breakpoint (1024px) up. Hidden <img> tags are still
+// downloaded by browsers, so each photo sits behind a <source> that only matches large screens;
+// smaller screens get this 1x1 transparent GIF instead.
+const LG_MEDIA = "(min-width: 1024px)";
+const PLACEHOLDER =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+---
+
+<div
+  data-hero-carousel
+  class="relative w-full h-full min-h-[500px] md:min-h-[600px] overflow-hidden rounded-3xl shadow-2xl border border-gray-100 dark:border-white/10"
+>
+  {
+    images.map((src, i) => (
+      <picture>
+        <source media={LG_MEDIA} srcset={src} />
+        <img
+          src={PLACEHOLDER}
+          alt="AiMara Lab Activities"
+          loading={i === 0 ? "eager" : "lazy"}
+          decoding="async"
+          data-slide
+          class:list={[
+            "hero-slide absolute inset-0 w-full h-full object-cover",
+            i === 0 && "is-active",
+          ]}
+        />
+      </picture>
+    ))
+  }
+
+  <div
+    class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"
+  >
+  </div>
+
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+    {
+      images.map((_, i) => (
+        <button
+          type="button"
+          data-dot
+          aria-label={`Go to slide ${i + 1}`}
+          aria-current={i === 0 ? "true" : "false"}
+          class:list={[
+            "h-2 rounded-full transition-all duration-300",
+            i === 0 ? "w-6 bg-white" : "w-2 bg-white/50 hover:bg-white/80",
+          ]}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  /* The incoming slide fades in while zooming from 1.1 to 1; the outgoing one only fades. */
+  .hero-slide {
+    opacity: 0;
+    transform: scale(1.1);
+    transition:
+      opacity 1s ease,
+      transform 0s linear 1s;
+  }
+  .hero-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity 1s ease,
+      transform 1s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide,
+    .hero-slide.is-active {
+      transform: none;
+      transition: opacity 0.3s ease;
+    }
+  }
+</style>
+
+<script>
+  const INTERVAL_MS = 5000;
+  const DOT_ON = ["w-6", "bg-white"];
+  const DOT_OFF = ["w-2", "bg-white/50", "hover:bg-white/80"];
+  let timer: ReturnType<typeof setInterval> | undefined;
+
+  function initHeroCarousel() {
+    clearInterval(timer);
+    const root = document.querySelector<HTMLElement>("[data-hero-carousel]");
+    if (!root) return;
+
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>("[data-dot]")];
+    let index = 0;
+
+    const show = (next: number) => {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
+      dots.forEach((d, i) => {
+        const on = i === index;
+        d.classList.remove(...(on ? DOT_OFF : DOT_ON));
+        d.classList.add(...(on ? DOT_ON : DOT_OFF));
+        d.setAttribute("aria-current", on ? "true" : "false");
+      });
+    };
+
+    const start = () => {
+      clearInterval(timer);
+      timer = setInterval(() => show(index + 1), INTERVAL_MS);
+    };
+
+    dots.forEach((dot, i) =>
+      dot.addEventListener("click", () => {
+        show(i);
+        start(); // restart the timer so a manual pick stays on screen for a full interval
+      })
+    );
+
+    start();
+  }
+
+  // Runs on first load and after every View Transitions navigation.
+  document.addEventListener("astro:page-load", initHeroCarousel);
+  document.addEventListener("astro:before-swap", () => clearInterval(timer));
+</script>

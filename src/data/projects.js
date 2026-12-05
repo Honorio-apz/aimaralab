@@ -2,15 +2,15 @@ export const PROJECTS = [
   {
     short_title: "AiMara Translator",
     short_description: "Project focused on the generation of data corpora in native Peruvian languages, such as Quechua and Aymara, for the development of AI models capable of translating, recognizing audios and generating audio content in these languages.",
-    image: "/traductor.png",
+    image: "/traductor.webp",
     app: "AiMara Translator App",
     link_ver_detalle: "/projects/neural-machine-translation",
 
     large_title: "Nueral Machine Translation for Native Peruvian Languages",
     date: "September, 2025",
     imagenes_cuerpo: [
-      "/traductor.png",
-      "/traductor.png"
+      "/traductor.webp",
+      "/traductor.webp"
     ],
     texto_blog: `
         <strong>Bridging Worlds: The Story of the AiMara Translator Project</strong><br><br>
@@ -54,7 +54,7 @@ export const PROJECTS = [
   {
     short_title: "AiMara Chatbots",
     short_description: "A project focused on creating specific data corpora according to needs and creating chatbots with artificial intelligence models to optimize administrative processes in public and private institutions.",
-    image: "/chat.png",
+    image: "/chat.webp",
     app: "AiMara Chat App",
 
     project_links: [
@@ -68,12 +68,12 @@ export const PROJECTS = [
   {
     short_title: "AiMara Legal",
     short_description: "Project aimed at developing an artificial intelligence model that fully understands the Peruvian legal framework, facilitating access to justice in an equitable manner and without discrimination.",
-    image: "/legal.png"
+    image: "/legal.webp"
   },
   {
     short_title: "AiMara Corpus",
     short_description: "A project dedicated to the collection, processing, and structuring of a vast data corpus within a Peruvian context. It spans various domains such as news, jurisprudence, culture, education, health and others.",
-    image: "/corpus.png",
+    image: "/corpus.webp",
     app: "AiMara Data Dashboard",
 
     project_links: [

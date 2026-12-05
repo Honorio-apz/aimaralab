@@ -187,7 +187,7 @@ const organizers = (event.organizers2 || []).map((logoPath, index) => ({
               {event.speakers.map((speaker) => (
                 <div class="flex items-center gap-4 bg-white dark:bg-space-900 rounded-xl p-4 border border-celeste_aimara/20">
                   <img
-                    src={speaker.photo}
+                    src={speaker.photo} loading="lazy" decoding="async"
                     alt={speaker.name}
                     class="w-24 h-24 rounded-full object-cover"
                   />
@@ -212,7 +212,7 @@ const organizers = (event.organizers2 || []).map((logoPath, index) => ({
           {
             organizers.map((org) => (
               <img
-                src={org.logo}
+                src={org.logo} loading="lazy" decoding="async"
                 alt={org.name}
                 title={org.name}
                 class="h-16 object-contain rounded shadow-sm p-2 bg-white border"

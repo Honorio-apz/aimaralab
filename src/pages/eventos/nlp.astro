@@ -56,7 +56,7 @@ const event = EVENTOS[2]; // Cambia el índice según el evento, o usa un campo 
               {event.speakers.map((speaker) => (
                 <div class="flex items-center gap-4 bg-white dark:bg-space-900 rounded-xl p-4 border border-celeste_aimara/20">
                   <img
-                    src={speaker.photo}
+                    src={speaker.photo} loading="lazy" decoding="async"
                     alt={speaker.name}
                     class="w-16 h-16 rounded-full object-cover"
                   />

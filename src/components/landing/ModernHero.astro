@@ -1,9 +1,9 @@
 ---
 import Button from "../ui/Button.astro";
-import HeroCarousel from "./HeroCarousel.jsx";
+import HeroCarousel from "./HeroCarousel.astro";
 
 const partners = [
-    { name: "CENIA", logo: "/logo/logo_cenia.png", url: "https://cenia.cl/" },
+    { name: "CENIA", logo: "/logo/logo_cenia.webp", url: "https://cenia.cl/" },
     {
         name: "Artificio",
         logo: "https://cdn.prod.website-files.com/64b9750384f5ae077a2c33fc/64f981ae0068f4ab01cde215_logo.png",
@@ -11,7 +11,7 @@ const partners = [
     },
     {
         name: "Latam-GPT",
-        logo: "/logo/latam_gpt.png",
+        logo: "/logo/latam_gpt.webp",
         url: "https://www.latamgpt.org/en",
     },
 ];
@@ -119,7 +119,7 @@ const partners = [
                 <div
                     class="absolute inset-0 flex items-center justify-center p-4"
                 >
-                    <HeroCarousel client:visible />
+                    <HeroCarousel />
                 </div>
             </div>
         </div>

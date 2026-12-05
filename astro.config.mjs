@@ -6,7 +6,9 @@ import react from '@astrojs/react';
 import vercel from '@astrojs/vercel';
 export default defineConfig({
   integrations: [tailwind(), sitemap(), react()],
-  output: 'server',
+  // Pages are prerendered to static HTML at build time and served from Vercel's CDN.
+  // Only routes with `export const prerender = false` (the contact API) run as a serverless function.
+  output: 'static',
   adapter: vercel(),
 });
 

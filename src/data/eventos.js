@@ -18,9 +18,9 @@ export const EVENTOS = [
     time: "15:00 – 20:00",
     location: "Aula Magna EPISI, UNAM, Ilo",
     image: [
-      "../../portada_eventos/aimara2025.png",
-      "../../portada_eventos/aimara20252.png",
-      "../../portada_eventos/aimara20253.png"
+      "../../portada_eventos/aimara2025.webp",
+      "../../portada_eventos/aimara20252.webp",
+      "../../portada_eventos/aimara20253.webp"
     ],
     description: "AiMARA SUMMIT 2025, is an academic event aimed at bringing artificial intelligence closer to students, educators, and professionals in the southern region of the country through lectures, hands-on workshops, and interactions with national and international experts, fostering education, innovation, and the growth of an active AI community.",
     agenda: [
@@ -56,10 +56,10 @@ export const EVENTOS = [
       // ...más actividades
     ],
     organizers2: [
-      "../../portada_eventos/aimaralab25.png",
-      "../../portada_eventos/logo_episi.png",
-      "../../portada_eventos/logo_unam.png",
-      "../../portada_eventos/LogoCENIA.png"
+      "../../portada_eventos/aimaralab25.webp",
+      "../../portada_eventos/logo_episi.webp",
+      "../../portada_eventos/logo_unam.webp",
+      "../../portada_eventos/LogoCENIA.webp"
     ],
     registration: {
       url: "/eventos/aimara2025",
@@ -74,19 +74,19 @@ export const EVENTOS = [
         name: "Arturo Deza",
         bio: "Co-Founder & CEO @ Artificio",
         topic: "Peruvian researcher and entrepreneur specializing in artificial intelligence, computer vision, and perceptual psychology. He is currently the CEO and Co-Founder of Artificia, an R&D company based in Lima focused on data and model licensing for the autonomous driving industry. He holds a Ph.D. in Dynamical Neuroscience from UCSB and has conducted postdoctoral research at MIT and Harvard University. Awarded the prestigious EB-1A Green Card for extraordinary scientific ability.",
-        photo: "../../speackers/arturodeza.jpg"
+        photo: "../../speackers/arturodeza.webp"
       },
       {
         name: "Israel Chaparro",
         bio: "RENACYT | NVIDIA DLI Instructor & Ambassador ",
         topic: "Is a leading expert in Artificial Intelligence, Algorithms, and Deep Learning. As a Platinum Certified Instructor in NVIDIA’s Deep Learning Institute (DLI) Ambassador Program, he delivers free, instructor-led workshops that empower academic communities. His work as a researcher in Applied Data Science and Deep Learning reflects a strong commitment to advancing AI knowledge and making it accessible to all.",
-        photo: "../../speackers/israelchaparro.jpeg"
+        photo: "../../speackers/israelchaparro.webp"
       },
       {
         name: "Manuel Cifuentes",
         bio: "ML Engineer Trainee en CENIA ",
         topic: "Aspiring engineer with solid experience in machine learning, data science, and computer science education. Currently part of the National Center for Artificial Intelligence (CENIA) in Chile, contributing to the Latam-GPT project by performing targeted web scraping and developing machine learning models to filter and process collected data effectively.",
-        photo: "../../speackers/manuelcifuentes.jpeg"
+        photo: "../../speackers/manuelcifuentes.webp"
       }
     ]
   },
@@ -102,7 +102,7 @@ export const EVENTOS = [
     date: "December 10, 2025",
     time: "10:00 – 12:00",
     location: "Auditorio EPISI, UNAM, Ilo",
-    image: "../../portada_eventos/nlp_seminar.png",
+    image: "../../portada_eventos/nlp_seminar.webp",
     description: "The Seminar is proposed as a space for learning, exchange, and discussion, aimed at students, professors, and the general public interested in exploring these technologies. This seminar will bring together prominent national experts who will share their experiences, research findings, and practical applications, focusing on the specific challenges and opportunities of our country. \n The objective of the event is to raise awareness and train attendees on the impact of NLP and AI in various fields, promoting the development of research projects and technological applications that address local and international challenges.",
     agenda: [
       { hour: "10:00 – 10:30", activity: "Análisis de Características MGC y UGC para Estimar Nivel de Aceptación en el sector Inmobiliario	" },
@@ -125,19 +125,19 @@ export const EVENTOS = [
         name: "Dr. Pedro Shiguihara",
         bio: "St. Ignatius of Loyola University",
         topic: "Data Science, Machine Learning, Probabilistic Graphical Models, BioNLP",
-        photo: "../../speackers/pedro.png"
+        photo: "../../speackers/pedro.webp"
       },
       {
         name: "Msc. Honorio Apaza",
         bio: "National University of Moquegua ",
         topic: "IEEE Senior Member | LQA Reviewer at Venga Global | Professor at UNAM",
-        photo: "../../speackers/honorio.png"
+        photo: "../../speackers/honorio.webp"
       },
       {
         name: "Dr. Anibal Flores",
         bio: "National University of Moquegua",
         topic: "Principal Professor | IA Researcher",
-        photo: "../../speackers/anibalflores.jpeg"
+        photo: "../../speackers/anibalflores.webp"
       }
     ]
   },

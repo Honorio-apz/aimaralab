@@ -6,7 +6,7 @@ export const TEAM_MEMBERS = [
     role: 'Computer Science | NLP',
     category: 'fundador',
     description: 'Founder | IEEE Senior Member | Computer Science | NLP Researcher',
-    avatar: '/team/honorio.png',
+    avatar: '/team/honorio.webp',
     url: 'https://hapaza.aimaralab.com/',
   },
   {
@@ -14,7 +14,7 @@ export const TEAM_MEMBERS = [
     role: 'CTO of AiMara Lab | Jr. Researcher ',
     category: 'fundador',
     description: 'CTO of AiMara Lab, Jr. Researcher, RAG/NLP researcher',
-    avatar: '/team/elmer.png',
+    avatar: '/team/elmer.webp',
     url: 'https://mermitas.aimaralab.com/'
   },
   {
@@ -22,7 +22,7 @@ export const TEAM_MEMBERS = [
     role: 'CDO of AiMara Lab | Jr. Researcher ',
     category: 'fundador',
     description: 'CDO of AiMara Lab, Jr. Researcher in Researcher of handwritten text recognition.',
-    avatar: '/team/allison.png',
+    avatar: '/team/allison.webp',
     url: 'https://areynoso.aimaralab.com/'
   },
 
@@ -32,7 +32,7 @@ export const TEAM_MEMBERS = [
     role: 'Image Processing | Computer Vision',
     category: 'activo',
     description: 'PhD student in Computer Science at ICMC-USP (Brazil).',
-    avatar: '/team/wilbur.png',
+    avatar: '/team/wilbur.webp',
     url: 'https://br.linkedin.com/in/wilbur-naike'
   },
   {
@@ -40,7 +40,7 @@ export const TEAM_MEMBERS = [
     role: 'Researcher in computer science',
     category: 'activo',
     description: 'Master’s student in Computer Science at UNIFESP, Brazil.',
-    avatar: '/team/mariela.png',
+    avatar: '/team/mariela.webp',
     url: 'https://pe.linkedin.com/in/marielanina'
   },
   {
@@ -48,7 +48,7 @@ export const TEAM_MEMBERS = [
     role: 'Data Scientist',
     category: 'activo',
     description: 'Data scientist with a strong background in AI and BI.',
-    avatar: '/team/sofia.png',
+    avatar: '/team/sofia.webp',
     url: 'https://pe.linkedin.com/in/sofia-quispe-salas'
   },
 
@@ -57,7 +57,7 @@ export const TEAM_MEMBERS = [
     role: 'Marketing Leader',
     category: 'activo',
     description: 'Graduate of Systems Engineering and Computer Science from UNAM',
-    avatar: '/team/yoselin.png',
+    avatar: '/team/yoselin.webp',
     url: 'https://pe.linkedin.com/in/yoselin-arocutipa-lovon'
   },
   {
@@ -65,7 +65,7 @@ export const TEAM_MEMBERS = [
     role: 'Frontend',
     category: 'activo',
     description: 'Researcher of Augmented Generation Techniques Applied to Chatbots.',
-    avatar: '/team/jamir.png',
+    avatar: '/team/jamir.webp',
     url: 'https://pe.linkedin.com/in/jamir-balcona-viza-80826a218'
   },
 
@@ -74,7 +74,7 @@ export const TEAM_MEMBERS = [
     role: 'Logistic leader',
     category: 'activo',
     description: 'Researcher of Peruvian Sign Recognition (LSP) to Quechua',
-    avatar: '/team/seline.png',
+    avatar: '/team/seline.webp',
     url: 'https://pe.linkedin.com/in/seline-maciel-maquera-ortega-63b688280'
   },
   {
@@ -82,21 +82,21 @@ export const TEAM_MEMBERS = [
     role: 'Student | Image processing',
     category: 'activo',
     description: 'Outstanding student of Systems and Informatics Engineering, UNAM.',
-    avatar: '/team/frank.png'
+    avatar: '/team/frank.webp'
   },
   {
     name: 'Edward Rocca',
     role: 'Student',
     category: 'activo',
     description: 'Student of Systems and Informatics Engineering, UNAM.',
-    avatar: '/team/edward.png'
+    avatar: '/team/edward.webp'
   },
   {
     name: 'Jose Paye',
     role: 'Student | Full Stack',
     category: 'activo',
     description: 'Student of Systems and Informatics Engineering, UNAM.',
-    avatar: '/team/jose.png',
+    avatar: '/team/jose.webp',
     url: 'https://pe.linkedin.com/in/zerok06'
   },
 
@@ -105,7 +105,7 @@ export const TEAM_MEMBERS = [
     role: 'Professor University',
     category: 'activo',
     description: 'Master in Business Management | Professor at DAISI of UNAM.',
-    avatar: '/team/victor.png',
+    avatar: '/team/victor.webp',
     url: 'https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=27970'
   },
 
@@ -133,7 +133,7 @@ export const TEAM_MEMBERS = [
     role: ' ',
     category: 'honorario',
     description: 'Ph.D. in Science Engineering School at the University of São Paulo, Brazil ',
-    avatar: '/team/joseochoa.png',
+    avatar: '/team/joseochoa.webp',
     url: 'https://www.linkedin.com/in/jos%C3%A9-eduardo-ochoa-luna-6451b78/'
   },
   {
@@ -141,7 +141,7 @@ export const TEAM_MEMBERS = [
     role: 'PhD. en Ingeniería Eléctrica',
     category: 'honorario',
     description: 'PhD in Electrical Engineering from the Pontifical Catholic University of Brazil. ',
-    avatar: '/team/americo.jpg',
+    avatar: '/team/americo.webp',
     url: 'https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=19542'
   },
   {
@@ -149,7 +149,7 @@ export const TEAM_MEMBERS = [
     role: ' ',
     category: 'honorario',
     description: 'PhD in Computer Science at UNSA, Artificial Intelligence researcher. ',
-    avatar: '/team/anibalflores.jpeg',
+    avatar: '/team/anibalflores.webp',
     url: 'https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=0071481'
   },
   {
@@ -157,7 +157,7 @@ export const TEAM_MEMBERS = [
     role: 'PhD. en Ingeniería Eléctrica',
     category: 'honorario',
     description: 'Artificial Intelligence Researcher and professor affiliated at DAISI of UNAM. ',
-    avatar: '/team/eulertito.jpeg',
+    avatar: '/team/eulertito.webp',
     url: 'https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=18932'
   },
 
@@ -167,7 +167,7 @@ export const TEAM_MEMBERS = [
     role: ' ',
     category: 'colaborador',
     description: 'MSc. candidate in Computer Science at the University of Campinas, Brazil ',
-    avatar: '/team/luissolis.jpg',
+    avatar: '/team/luissolis.webp',
     url: 'https://www.linkedin.com/in/luisfernandosolisnavarro/'
   },
 
