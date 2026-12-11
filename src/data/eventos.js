@@ -15,7 +15,7 @@ export const EVENTOS = [
     title: "SIMBig 2025 ",
     date: "October 29 - 31, 2025",
     time: "Full day",
-    location: "UPC, Lima",
+    location: "Universidad Peruana de Ciencias Aplicadas, Lima",
     image: "/evento-nlp.png",
     description: "SIMBig is one of the first conferences in Latin America grouping areas such as Artificial Intelligence, Machine Learning, Deep Learning, Healthcare Informatics, Natural Language Processing, Semantic Web, Software Engineering, among others.",
 
@@ -28,7 +28,7 @@ export const EVENTOS = [
     title: "AiMARA SUMMIT 2025 ",
     date: "July 10, 2025",
     time: "15:00 – 20:00",
-    location: "Aula Magna EPISI, UNAM, Ilo",
+    location: "Aula Magna EPISI, Universidad Nacional de Moquegua, Ilo",
     image: [
       "../../portada_eventos/aimara2025.webp",
       "../../portada_eventos/aimara20252.webp",
@@ -113,7 +113,7 @@ export const EVENTOS = [
     title: "Seminar :  NLP and Artificial Intelligence ",
     date: "December 10, 2025",
     time: "10:00 – 12:00",
-    location: "Auditorio EPISI, UNAM, Ilo",
+    location: "Auditorio EPISI, Universidad Nacional de Moquegua, Ilo",
     image: "../../portada_eventos/nlp_seminar.webp",
     description: "The Seminar is proposed as a space for learning, exchange, and discussion, aimed at students, professors, and the general public interested in exploring these technologies. This seminar will bring together prominent national experts who will share their experiences, research findings, and practical applications, focusing on the specific challenges and opportunities of our country. \n The objective of the event is to raise awareness and train attendees on the impact of NLP and AI in various fields, promoting the development of research projects and technological applications that address local and international challenges.",
     agenda: [
@@ -163,7 +163,7 @@ export const EVENTOS = [
     title: "SIMBig 2024",
     date: "November 20 - 22, 2024",
     time: "08:00 – 19:00",
-    location: "Auditorio de EPISI, UNAM",
+    location: "Auditorio EPISI, Universidad Nacional de Moquegua, Ilo",
     image: "/evento-nlp.png",
     description: "SIMBig is one of the first conferences in Latin America grouping areas such as Artificial Intelligence, Machine Learning, Deep Learning, Healthcare Informatics, Natural Language Processing, Semantic Web, Software Engineering, among others.",
     agenda: [
