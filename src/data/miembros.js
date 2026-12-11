@@ -5,7 +5,7 @@ export const TEAM_MEMBERS = [
     name: 'Honorio Apaza',
     role: 'Computer Science | NLP',
     category: 'fundador',
-    description: 'Founder | IEEE Senior Member | Computer Science | NLP Researcher',
+    description: 'Founder | IEEE Senior Member | PhD student in Computer Science at IC-UNICAMP, Brazil',
     avatar: '/team/honorio.webp',
     url: 'https://hapaza.aimaralab.com/',
   },
@@ -21,7 +21,7 @@ export const TEAM_MEMBERS = [
     name: 'Allison Reynoso',
     role: 'CDO of AiMara Lab | Jr. Researcher ',
     category: 'fundador',
-    description: 'CDO of AiMara Lab, Jr. Researcher in Researcher of handwritten text recognition.',
+    description: 'CDO of AiMara Lab | Master’s student in Computer Science at IC-UNICAMP, Brazil',
     avatar: '/team/allison.webp',
     url: 'https://areynoso.aimaralab.com/'
   },
@@ -128,48 +128,7 @@ export const TEAM_MEMBERS = [
 
 
   // -- HONORARIO
-  {
-    name: 'José Ochoa Luna',
-    role: ' ',
-    category: 'honorario',
-    description: 'Ph.D. in Science Engineering School at the University of São Paulo, Brazil ',
-    avatar: '/team/joseochoa.webp',
-    url: 'https://www.linkedin.com/in/jos%C3%A9-eduardo-ochoa-luna-6451b78/'
-  },
-  {
-    name: 'Américo Rubín de Celis',
-    role: 'PhD. en Ingeniería Eléctrica',
-    category: 'honorario',
-    description: 'PhD in Electrical Engineering from the Pontifical Catholic University of Brazil. ',
-    avatar: '/team/americo.webp',
-    url: 'https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=19542'
-  },
-  {
-    name: 'Anibal Flores ',
-    role: ' ',
-    category: 'honorario',
-    description: 'PhD in Computer Science at UNSA, Artificial Intelligence researcher. ',
-    avatar: '/team/anibalflores.webp',
-    url: 'https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=0071481'
-  },
-  {
-    name: 'Euler Tito Chura',
-    role: 'PhD. en Ingeniería Eléctrica',
-    category: 'honorario',
-    description: 'Artificial Intelligence Researcher and professor affiliated at DAISI of UNAM. ',
-    avatar: '/team/eulertito.webp',
-    url: 'https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=18932'
-  },
-
-  // -- COLABORADORES (ejemplo)
-  {
-    name: 'Luis Fernando Solis',
-    role: ' ',
-    category: 'colaborador',
-    description: 'MSc. candidate in Computer Science at the University of Campinas, Brazil ',
-    avatar: '/team/luissolis.webp',
-    url: 'https://www.linkedin.com/in/luisfernandosolisnavarro/'
-  },
+  
 
 
 
