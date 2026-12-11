@@ -2,7 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { EVENTOS } from "../../data/eventos.js";
 import { excerpt } from "../../utils/seo.js";
-const event = EVENTOS[2]; // Cambia el índice según el evento, o usa un campo dinámico
+// Se busca por su enlace, para que agregar o reordenar eventos no cambie esta página.
+const event = EVENTOS.find((e) => e.registration.url === "/eventos/nlp");
 ---
 
 <BaseLayout

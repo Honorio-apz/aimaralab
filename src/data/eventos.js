@@ -1,5 +1,17 @@
 export const EVENTOS = [
   {
+    title: "SIMBig 2026",
+    date: "October 28 - 30, 2026",
+    time: "Full day",
+    location: "Universidad Católica San Pablo, Arequipa",
+    description: "SIMBig is one of the first conferences in Latin America grouping areas such as Artificial Intelligence, Machine Learning, Deep Learning, Healthcare Informatics, Natural Language Processing, Semantic Web, Software Engineering, among others.",
+
+    registration: {
+      url: "https://simbig.org/SIMBig2026/",
+      label: "See more"
+    }
+  },
+  {
     title: "SIMBig 2025 ",
     date: "October 29 - 31, 2025",
     time: "Full day",

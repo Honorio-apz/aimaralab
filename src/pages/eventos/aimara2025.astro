@@ -2,7 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { EVENTOS } from "../../data/eventos.js";
 import { excerpt } from "../../utils/seo.js";
-const event = EVENTOS[1]; // Cambia el índice según el evento, o usa un campo dinámico
+// Se busca por su enlace, para que agregar o reordenar eventos no cambie esta página.
+const event = EVENTOS.find((e) => e.registration.url === "/eventos/aimara2025");
 
 // Adaptar organizers2 (array de strings) a objetos con logo y nombre
 const organizers = (event.organizers2 || []).map((logoPath, index) => ({
